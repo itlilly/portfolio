@@ -7,7 +7,6 @@ const SUGGESTIONS = [
   { href: '/', label: '~' },
   { href: '/work', label: 'work' },
   { href: '/projects', label: 'projects' },
-  { href: '/blog', label: 'blog' },
   { href: '/about', label: 'about' },
 ];
 

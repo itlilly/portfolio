@@ -19,7 +19,6 @@ export default function Nav() {
         <nav className="flex items-center gap-6">
           <NavLink href="/work">work</NavLink>
           <NavLink href="/projects">projects</NavLink>
-          <NavLink href="/blog">blog</NavLink>
           <NavLink href="/about">about</NavLink>
           <ThemeToggle />
         </nav>

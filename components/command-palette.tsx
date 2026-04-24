@@ -3,14 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Command } from 'cmdk';
-import {
-  Briefcase,
-  FolderGit2,
-  BookOpen,
-  User,
-  FileText,
-  Mail,
-} from 'lucide-react';
+import { Briefcase, FolderGit2, User, FileText, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './icons';
 import { site } from '@/lib/site';
 
@@ -70,7 +63,6 @@ export default function CommandPalette() {
           >
             <PaletteItem icon={Briefcase} label="Work experience" onSelect={() => go('/work')} />
             <PaletteItem icon={FolderGit2} label="Projects" onSelect={() => go('/projects')} />
-            <PaletteItem icon={BookOpen} label="Blog" onSelect={() => go('/blog')} />
             <PaletteItem icon={User} label="About" onSelect={() => go('/about')} />
             <PaletteItem
               icon={FileText}

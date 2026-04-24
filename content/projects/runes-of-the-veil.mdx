@@ -1,0 +1,64 @@
+---
+slug: runes-of-the-veil
+title: Runes of the Veil
+summary: iPad game where you cast spells by drawing runes with the Apple Pencil. Unity 6, URP 2D, and a $1-Protractor gesture recognizer under the hood.
+tags: [Unity, C#, Game Dev, iPad, Gesture Recognition]
+year: 2026
+featured: true
+order: 2
+---
+
+## What it is
+
+An iPad game I started in early 2026 — you draw runes on the screen with the
+Apple Pencil to cast spells, and move with a virtual joystick on the other
+hand. Built in Unity 6 (6000.3.8f1) with URP 2D and the new Input System.
+Private repo while I keep iterating.
+
+## The interesting part — the rune recognizer
+
+The whole game hinges on "did the player actually draw a fireball rune?" The
+pipeline looks like this:
+
+```
+Pen input → StrokeCapture → StrokeProcessor → RuneRecognizer → OutcomeResolver → Feedback
+```
+
+- **StrokeCapture** accumulates screen-space points while the pen is pressed.
+- **StrokeProcessor** runs $1-Protractor: resample to 64 points, rotate to
+  indicative angle, scale, translate, vectorize.
+- **RuneRecognizer** compares against a template database via cosine distance,
+  plus a directional-quality score — final match is 85% Protractor + 15%
+  directional, gated by a confidence gap so the top match has to beat second
+  place by a real margin.
+- **OutcomeResolver** takes the score and the context (Combat vs Ritual) and
+  resolves into Perfect / Success / Weak Success / Fail, with different
+  thresholds per context and a "danger level" that modifies how failure
+  behaves (Safe fizzles, Dangerous backfires).
+
+## Why it's fun to build
+
+I'd never written gesture recognition before, and it turned out to be one of
+those problems where the first version works *sort of* and then you spend a
+lot of time reading papers to make it actually robust. The confidence-gap
+check in particular came out of playtesting — without it, a sloppy drawing
+that was almost-equally-bad against two templates would still fire whichever
+scored marginally higher. Felt wrong. Now it fizzles, and that's the right
+behaviour.
+
+## Architecture notes
+
+- `RuneSystemManager` is a singleton MonoBehaviour that owns the full pipeline
+  and exposes an `OnSpellOutcome` event. Spell effects (e.g. `FireballEffect`)
+  subscribe in `Awake` and self-handle based on rune ID and outcome — keeps
+  gameplay code decoupled from the recognizer.
+- `RuneDatabase` gets pre-processed at runtime so templates are vectorized
+  once and looked up many times.
+- Input model: `Pen.current` → drawing, `Touchscreen.current` → joystick,
+  with editor fallbacks (mouse + WASD) so I don't have to build to device
+  every time.
+
+## Status
+
+Private repo, still in active development. Happy to demo it in an interview —
+it's the most interesting piece of gameplay code I've written.

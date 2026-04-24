@@ -4,7 +4,7 @@ company: Vish
 role: Software Engineering Co-op
 period: Feb 2026 – Apr 2026
 location: Remote
-summary: Software co-op at a salon-tech startup, where I built the AI Try-On feature. Schema up to the share button, 11 production PRs.
+summary: Software co-op at a salon-tech startup, where I owned the AI Try-On feature from prototype through to production.
 stack:
   - TypeScript
   - React
@@ -17,250 +17,135 @@ stack:
   - ONNX
   - Jest
 highlights:
-  - Shipped the AI Try-On feature end-to-end across 8+ production PRs
-  - Built the admin AI-ops page with multi-provider cost tracking and encrypted credentials
-  - Ported ONNX face detection from the server into the browser
-  - Added a consultations access-control test suite (57 unit + integration tests) as TDD
+  - Owned the AI Try-On feature — design, implementation, and release
+  - Built the admin AI-ops platform with multi-provider cost tracking and encrypted credentials
+  - Ported ONNX face detection from the server into the browser for latency and cost wins
+  - Added a consultations access-control test suite (57 unit + integration tests) via TDD
 order: 1
 ---
 
-## At a glance
+## What I owned
 
-| | |
-|---|---|
-| Production PRs authored + merged | **11** |
-| PRs where I wrote the majority of the code (opened by teammate) | **1** (#60) |
-| Issues filed | 1 deployment-blocker |
-| Personal prototype PRs | 1 (AI-Try-On repo) |
-| Feature ownership | **AI Try-On — data model through watermarked share** |
+I was the engineer on the AI Try-On feature at Vish — a customer-facing
+feature that lets salon clients preview hair styles and colours on their
+own photo before a consultation. I took it from an empty schema to a
+production release with share and export, over the course of my co-op.
 
-<Callout>
-The full sequence of shipped work, in the order it landed, is below — with each
-PR linked so anything non-obvious can be read in the diff itself.
-</Callout>
+Before the feature work started, I spent the first few weeks on foundational
+backend work — documentation, testing discipline, and access control — which
+made everything that came afterwards safer to build on.
 
-## The headline feature — AI Try-On
+## The work, grouped into five tracks
 
-I owned the AI Try-On feature at Vish, end-to-end. The timeline:
+### 1. Foundations and testing discipline
 
-```
-Feb 5    AI-Try-On personal prototype repo created
-Feb 26   Gemini provider + usage-based cost tracking
-Mar 5    ONNX face detection + xAI Grok provider
-Mar 17   Personal repo feature/beard-options PR merged
-Mar 26   #45  — Data model migration lands
-Mar 31   #47  — AI execution + admin page + cost tracking
-Apr 6    #48  — PhotoCard comparison slider
-Apr 9    #50  — AI preview with reveal animation
-Apr 14   #53  — Regeneration loop, browser face detection, moderation
-Apr 20   #56, #57 — Colour + style pickers with DB catalogs
-Apr 23   #58  — Admin catalog CRUD + AI thumbnails
-Apr 23   #60  — Share/download buttons + watermark + tunnel
-```
+The backend didn&apos;t have Swagger docs or much test coverage when I
+arrived, and a few endpoints were missing proper access-control assertions.
+I added Swagger/OpenAPI documentation at `/docs` and an
+`@AuthenticatedController` composite decorator that replaced a repetitive
+4-line auth pattern across 11 controllers. I wrote a consultations
+access-control suite as TDD — 24 unit tests plus 33 integration tests via
+Supertest through the full auth pipeline — with failing 403 assertions
+intentionally flagging the ownership logic that still needed to be written.
+Broader test coverage followed across the appointments, salons, and users
+controllers.
 
-## Pull requests — in order
+### 2. Data model and backend AI platform
 
-<PrCard
-  number={24}
-  title="Swagger/OpenAPI documentation for NestJS backend"
-  merged="2026-02-24"
-  url="https://github.com/getvish/marketplace/pull/24"
->
-  Swagger UI at `/docs`, `@AuthenticatedController` composite decorator replacing a 4-line auth
-  pattern on 11 controllers, `@ApiFileUpload` decorator replacing a 7-line pattern used 3×,
-  enhanced `@Roles` to auto-include `UseGuards(RolesGuard)` + `ApiResponse(403)`, Swagger CLI plugin
-  to eliminate redundant DTO decorators.
-</PrCard>
+AI Try-On started with a full-schema Knex migration — AI infrastructure
+tables (providers, models, pricing, workflows, runs, logs), try-on domain
+tables (sessions, generations, feedback, inspiration photos), and the
+style/colour catalogs. On top of that I built the backend AI execution
+layer: REST endpoints for text, object, and image generation, multimodal
+uploads, three pricing modes (simple per-token, detailed per-token, flat
+per-image), and universal image-size translation so one request worked
+across OpenAI pixel dimensions, Google aspect-ratios, and xAI resolutions.
+Provider credentials were stored as JSONB and AES-256-GCM encrypted. I
+also built the ROOT-only `/admin/ai` dashboard (Providers &amp; Models,
+Testing, History) and later the `/admin/tryon-catalogs` admin CRUD page
+with AI-generated thumbnails.
 
-<PrCard
-  number={28}
-  title="Consultations access-control TDD spec"
-  merged="2026-02-24"
-  url="https://github.com/getvish/marketplace/pull/28"
->
-  24 unit tests + 33 integration tests via Supertest through the full auth pipeline
-  (JWT cookie → guard → strategy → user lookup → controller). Failing 403 assertions
-  intentionally flagged the ownership logic that still needed to be written.
-</PrCard>
+### 3. Customer-facing Try-On experience
 
-<PrCard
-  number={31}
-  title="Broader test coverage for the NestJS backend"
-  merged="2026-03-10"
-  url="https://github.com/getvish/marketplace/pull/31"
->
-  111 tests across `ConsultationsController`, `AppointmentsController`, `SalonsController`,
-  `UsersController`. 92 pass + 19 TDD-expected failures.
-</PrCard>
+I designed and built the customer-facing flow: a before/after comparison
+slider (layered into the existing PhotoCard component as a second mode,
+with drag, touch, click, and keyboard interaction — zero breaking changes
+to existing callers), an AI preview with a blurred-to-revealed reveal
+animation, and colour plus style pickers backed by DB catalogs. The style
+picker uses toggleable filter pills with `varchar[]` `lengths` and `types`
+arrays so a style can span multiple tags. I extracted a reusable
+`<FilterPillGroup>` atom shared by both pickers.
 
-<PrCard
-  number={45}
-  title="AI Try-On data model"
-  merged="2026-03-26"
-  url="https://github.com/getvish/marketplace/pull/45"
->
-  Knex migration for the full feature schema — AI infrastructure tables
-  (providers, models, pricing, workflows, runs, logs), try-on domain tables
-  (sessions, generations, feedback, inspiration photos), and the style/colour
-  catalogs. Made `files.profile_id` nullable to support system-owned AI files.
-  ERD docs alongside.
-</PrCard>
+### 4. Hardening the generation pipeline
 
-<PrCard
-  number={47}
-  title="AI execution endpoints + admin page + cost tracking"
-  merged="2026-04-06"
-  url="https://github.com/getvish/marketplace/pull/47"
->
-  REST endpoints for text/object/image generation, multimodal uploads, paginated logs.
-  Three pricing modes (simple per-token, detailed per-token, flat per-image) and
-  universal image-size translation per provider (OpenAI pixel dims, Google `aspectRatio`,
-  xAI `resolution`). Provider credentials stored JSONB + AES-256-GCM encrypted.
-  ROOT-only `/admin/ai` page with Providers & Models, Testing, and History tabs.
-</PrCard>
+The first generation flow had a handful of real problems — an OAuth-redirect
+race that was silently losing generations, no ownership guard on the refine
+endpoint, a face-detection step adding server latency, and no moderation
+layer on user-provided refinement feedback. I reworked the pipeline to be
+async and ID-based, ported ONNX face detection into the browser with
+`onnxruntime-web` (removing the server-side `FaceCropService` entirely),
+added a `PromptValidatorService` that runs refinement feedback through a
+`PROMPT_MODERATION` workflow before any AI call (fail-closed), added an
+ownership guard to `refine`, transaction-wrapped `accept`, and stopped
+polling on failed status.
 
-<PrCard
-  number={48}
-  title="Comparison mode on the PhotoCard component"
-  merged="2026-04-07"
-  url="https://github.com/getvish/marketplace/pull/48"
->
-  Before/after slider as a second mode of the existing `PhotoCard`. Mode auto-detected
-  from props (`beforeImage + afterImage` vs `source`). Drag / touch / click-to-jump /
-  arrow-key interaction, optional auto-animate, fullscreen expand. **Zero breaking changes**
-  to existing callers — consultation photos, product detail, appointment details all kept working.
-</PrCard>
+### 5. Sharing, exporting, and dev infrastructure
 
-<PrCard
-  number={50}
-  title="Consultation AI style preview + photo comparison"
-  merged="2026-04-10"
-  url="https://github.com/getvish/marketplace/pull/50"
->
-  `ImageReveal` component with a sparkle/cloud generating animation and blurred-to-revealed
-  slider transition. Added Gemini 3 Pro image preview model + pricing config.
-</PrCard>
+The final track shipped the share and export experience. A watermark
+pipeline composites a "Vish · ✨ AI-generated" pill onto the bottom-right
+of each generation as a JPEG, rendered with the same sparkle path the
+in-app badge uses so shared images stay visually consistent with the app.
+The watermark needs the image on a canvas, which CORS-blocks the existing
+redirect route, so I added a `GET /files/:id/url` endpoint that returns
+the signed URL as JSON and refactored the shared auth check into a private
+`assertCanAccess` helper. The share and download buttons have per-button
+loading state and a `watermarkedBlobRef` cache keyed by generation ID so
+repeated Share-then-Download reuses bytes.
 
-<PrCard
-  number={53}
-  title="Regeneration loop + browser face detection + prompt moderation"
-  merged="2026-04-14"
-  url="https://github.com/getvish/marketplace/pull/53"
->
-  Async `generate-tryon` to fix an OAuth-redirect race that was losing the generation.
-  `refine` + `accept` endpoints and a `StyleRevealStep` UI for iterating on results.
-  Ported ONNX face detection to the browser (`onnxruntime-web`) and removed the
-  server-side `FaceCropService`. `PromptValidatorService` runs refinement feedback
-  through a `PROMPT_MODERATION` workflow before sending to the AI — fail-closed.
-  Added ownership guard to `refine()`, transaction-wrapped `accept()`, stopped polling
-  on failed status.
-</PrCard>
-
-<PrCard
-  number={56}
-  title="Colour picker — DB catalog, API, and UI"
-  merged="2026-04-21"
-  url="https://github.com/getvish/marketplace/pull/56"
->
-  DB-backed `tryon_colour_catalog`, `GET /consultations/tryon-catalog`, and a frontend
-  `ColorPicker` that drives the AI try-on prompt via `selectedColourItemId`.
-</PrCard>
-
-<PrCard
-  number={57}
-  title="Style picker with DB catalog + toggleable pill filters"
-  merged="2026-04-21"
-  url="https://github.com/getvish/marketplace/pull/57"
->
-  `tryon_style_catalog_items` table with `varchar(16)[]` `lengths` and `types` arrays
-  (a style can span multiple tags) + CHECK constraints. Seeded 20 styles with ≥4 matches
-  per length×type combo. `GET /consultations/style-catalog`. Extracted a reusable
-  `<FilterPillGroup>` atom shared by both pickers.
-</PrCard>
-
-<PrCard
-  number={58}
-  title="Tryon catalogs — admin CRUD + AI-generated thumbnails"
-  merged="2026-04-23"
-  url="https://github.com/getvish/marketplace/pull/58"
->
-  Admin `/admin/tryon-catalogs` page (Colours + Styles tabs). New `STYLE_THUMBNAIL`
-  workflow type + `POST /admin/tryon-catalogs/styles/generate-thumbnail` endpoint —
-  admins click "Generate with AI" in the Style form dialog; preview in-dialog, persist
-  on Save. Split tryon catalog reads out of `consultations` into a dedicated module.
-  5 new migrations.
-</PrCard>
-
-<PrCard
-  number={60}
-  title="Share / download buttons + watermark + dev tunnel"
-  merged="2026-04-23"
-  url="https://github.com/getvish/marketplace/pull/60"
-  note="PR opened by a teammate; I wrote the majority of the code."
->
-  **`StyleRevealStep.tsx`** — share + download icon buttons with `navigator.canShare`
-  feature-detection, per-button loading state, and a `watermarkedBlobRef` cache keyed
-  by `generationId` so repeated Share→Download reuses bytes.
-
-  **`utils/watermarkImage.ts`** (new, ~150 lines) — `watermarkTryonImage(imageUrl)`
-  composites a "Vish · ✨ AI-generated" pill onto the bottom-right of the image as a
-  JPEG. Renders the Vish logo, a divider, and the same `AutoAwesome` sparkle path
-  the in-app badge uses — keeps shared exports visually consistent with the in-app mark.
-
-  **`GET /files/:id/url`** backend endpoint — the watermark pipeline reads the image
-  into a canvas, which CORS-blocks the existing redirect route. New endpoint returns
-  the signed URL as JSON. Refactored auth into a private `assertCanAccess` helper —
-  DRYed 3 duplicated blocks. Integration tests cover the full access matrix.
-
-  **`npm run tunnel`** — new `dev/tunnel/` stack: Caddy reverse-proxy, Cloudflare quick
-  tunnel, and a QR-printer container that polls the tunnel log and emits a QR code
-  to stdout. `VITE_API_URL=/api`, `TUNNEL_MODE=1`, Vite HMR over `wss://…:443`.
-  `useRealtimeEvents` updated to handle a relative API URL so socket.io handshakes
-  through `/api/socket.io/`. Made it possible to QA the full Try-On flow (camera,
-  face detection, share sheet) on a phone against local dev — without deploying.
-</PrCard>
+I also built out the dev tunnel stack — Caddy reverse-proxy, Cloudflare
+quick tunnel, and a small container that polls the tunnel log and emits a
+QR code to stdout — so the full Try-On flow (camera, face detection, share
+sheet) could be QA&apos;d on a phone against local dev without deploying.
 
 ## Other contributions
 
-**Issue filed — [#49](https://github.com/getvish/marketplace/issues/49)**
-`PRODUCT_TAGGING` enum migration fails on any existing DB. Root-caused: Postgres
-requires `ALTER TYPE ... ADD VALUE` and any `INSERT` using that value to happen in
-separate transactions; Knex wraps each migration in a single transaction. Flagged
-as deployment-blocking for staging/prod.
+- **Filed a deployment-blocking issue** on a Postgres enum migration —
+  root-caused to the fact that `ALTER TYPE ... ADD VALUE` and any `INSERT`
+  using that value need to happen in separate transactions, which Knex&apos;s
+  single-transaction-per-migration model violates.
+- **Reviewed** a teammate&apos;s WebSocket event-acknowledgement bug fix.
 
-**Reviewed — [PR #23](https://github.com/getvish/marketplace/pull/23)**
-WebSocket event acknowledgment bug fix.
+## Personal prototype
 
-## Personal prototype — `isaaclilly-vish/AI-Try-On`
-
-Private R&D repo (~30 commits, 1 merged PR) where I validated the ideas before
-productionizing them. Key technical pieces built here first:
-
-- Multi-provider image generation (Gemini 2.5 Flash Image, Gemini 3 Pro Image Preview, xAI Grok Imagine Pro)
-- Per-model (not per-provider) dispatch so one provider can generate multiple parallel results
-- Usage-based cost tracking from `usageMetadata` tokens (caught my own mistake applying text rates to image tokens)
-- UltraFace ONNX face detection + smart crop, server-side first
-- Beard/style/colour toggles, multi-image inspiration support, background-removal prompt toggle
-- Hair analysis module — the foundation for the consultation AI summary
+Before landing anything in production at Vish, I built a personal R&amp;D
+repo where I validated the ideas — multi-provider image generation,
+per-model dispatch, usage-based cost tracking, UltraFace ONNX face detection,
+beard/style/colour toggles, hair analysis for the consultation summary.
+Most of what shipped at Vish started there first. See [the project
+page](/projects/ai-try-on).
 
 ## Skills demonstrated
 
-**Backend / data.** PostgreSQL schema with `varchar[]` + CHECK constraints, Knex migrations,
-enum-migration gotchas, async workflows (fire-and-forget with ID polling, transaction-wrapping),
-AES-256-GCM encrypted secret storage. NestJS module organization, composite decorators,
-Supertest integration testing.
+**Backend and data.** PostgreSQL schema with `varchar[]` and CHECK constraints,
+Knex migrations, enum-migration gotchas, async workflows (fire-and-forget
+with ID polling, transaction-wrapping), AES-256-GCM encrypted secret storage.
+NestJS module organization, composite decorators, Supertest integration
+testing.
 
-**AI integration.** Multi-provider SDK work (`@ai-sdk/xai`, `@google/genai`, OpenAI),
-per-model dispatch, image-size translation, multimodal uploads, usage-based cost calculation
-with three pricing shapes, fail-closed prompt moderation via workflow indirection.
+**AI integration.** Multi-provider SDK work (`@ai-sdk/xai`, `@google/genai`,
+OpenAI), per-model dispatch, image-size translation, multimodal uploads,
+usage-based cost calculation with three pricing shapes, fail-closed prompt
+moderation via workflow indirection.
 
-**Frontend.** React + TypeScript + Tailwind + MUI. Browser-side ML via `onnxruntime-web`.
-Canvas compositing for watermarking. Web Share API + feature detection. Optional-render
-slot patterns (`topRightSlot` on `ImageReveal`).
+**Frontend.** React + TypeScript + Tailwind + MUI. Browser-side ML via
+`onnxruntime-web`. Canvas compositing for watermarking. Web Share API with
+feature detection. Optional-render slot patterns.
 
-**DX / infra.** Dev tunnel stack (Caddy + Cloudflare + QR) for real-device testing.
-Jest + moduleNameMapper, Supertest, CI-shaped test suites, TDD with expected-failure assertions.
+**DX and infra.** Dev tunnel stack (Caddy + Cloudflare + QR) for real-device
+testing. Jest + moduleNameMapper, Supertest, CI-shaped test suites, TDD with
+expected-failure assertions.
 
-**Debugging depth.** Caught the Gemini cost-tracking mistake before it shipped.
-Root-caused a deployment-blocking Postgres enum transaction bug. Tracked down an
-OAuth-redirect race that was silently losing try-on generations.
+**Debugging depth.** Caught a Gemini cost-tracking mistake before it shipped
+(applying text-token rates to image tokens). Root-caused a deployment-blocking
+Postgres enum transaction bug. Tracked down an OAuth-redirect race that was
+silently losing try-on generations.

@@ -4,7 +4,7 @@ import matter from 'gray-matter';
 
 const CONTENT_ROOT = path.join(process.cwd(), 'content');
 
-export type ContentType = 'work' | 'projects' | 'posts';
+export type ContentType = 'work' | 'projects';
 
 export interface WorkFrontmatter {
   slug: string;
@@ -29,15 +29,6 @@ export interface ProjectFrontmatter {
   year?: string;
   featured?: boolean;
   order?: number;
-}
-
-export interface PostFrontmatter {
-  slug: string;
-  title: string;
-  date: string;
-  summary: string;
-  tags?: string[];
-  draft?: boolean;
 }
 
 export interface ContentItem<T> {
@@ -87,14 +78,3 @@ export async function getAllProjects() {
   });
 }
 
-export async function getPost(slug: string) {
-  return readMdxFile<PostFrontmatter>('posts', slug);
-}
-
-export async function getAllPosts() {
-  const slugs = await listSlugs('posts');
-  const items = await Promise.all(slugs.map((s) => getPost(s)));
-  return items
-    .filter((p) => !p.frontmatter.draft)
-    .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
-}

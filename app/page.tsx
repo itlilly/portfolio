@@ -14,19 +14,18 @@ export default async function Home() {
         <div className="md:col-span-3">
           <p className="text-sm text-[var(--color-accent)]">Hi, I&apos;m Isaac.</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Mechatronics engineering student. Hardware some terms, software others.
+            Mechatronics engineering student at Memorial University.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-[var(--color-muted)]">
-            I&apos;m in my second year of mechatronics engineering at Memorial University.
-            My last term was a software co-op at{' '}
+            I&apos;m in my second year, and just wrapped my first software co-op at{' '}
             <Link
               href="/work/vish"
               className="text-[var(--color-foreground)] underline decoration-[var(--color-accent)]/50 underline-offset-4 hover:decoration-[var(--color-accent)]"
             >
               Vish
             </Link>
-            , where I built the AI Try-On feature — Postgres schema, backend, frontend,
-            and browser-side face detection. Looking for my next engineering term now.
+            , where I owned an AI feature from prototype through production. Looking
+            for my next term now.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link

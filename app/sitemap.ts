@@ -1,15 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { getAllWork, getAllProjects, getAllPosts } from '@/lib/content';
+import { getAllWork, getAllProjects } from '@/lib/content';
 import { site } from '@/lib/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [work, projects, posts] = await Promise.all([
-    getAllWork(),
-    getAllProjects(),
-    getAllPosts(),
-  ]);
+  const [work, projects] = await Promise.all([getAllWork(), getAllProjects()]);
 
-  const staticPages = ['', '/work', '/projects', '/blog', '/about'];
+  const staticPages = ['', '/work', '/projects', '/about'];
   const now = new Date();
 
   return [
@@ -24,10 +20,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...projects.map((p) => ({
       url: `${site.url}/projects/${p.frontmatter.slug}`,
       lastModified: now,
-    })),
-    ...posts.map((p) => ({
-      url: `${site.url}/blog/${p.frontmatter.slug}`,
-      lastModified: new Date(p.frontmatter.date),
     })),
   ];
 }

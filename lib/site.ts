@@ -1,8 +1,7 @@
 export const site = {
   name: 'Isaac Lilly',
   role: 'Mechatronics Engineering Student',
-  tagline:
-    'Mechatronics engineering student at Memorial University. I take co-ops on both the hardware and software sides.',
+  tagline: 'Mechatronics engineering student at Memorial University.',
   description:
     'Portfolio and writing by Isaac Lilly, a mechatronics engineering student at Memorial University.',
   url: 'https://isaaclilly.dev',
