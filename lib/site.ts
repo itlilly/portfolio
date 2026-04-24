@@ -8,7 +8,7 @@ export const site = {
   email: 'isaac.t.lilly@gmail.com',
   github: 'https://github.com/itlilly',
   githubHandle: 'itlilly',
-  linkedin: 'https://www.linkedin.com/in/isaac-lilly',
+  linkedin: 'https://www.linkedin.com/in/isaac-lilly-755b55261',
   resumePath: '/resume.pdf',
   location: "St. John's, NL",
   school: 'Memorial University · B.Eng Mechatronics (2024–2029)',
