@@ -14,10 +14,10 @@ export default async function Home() {
         <div className="md:col-span-3">
           <p className="font-mono text-sm text-[var(--color-accent)]">Hi, I&apos;m Isaac —</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-            I build full-stack product work with a soft spot for AI-first interfaces.
+            Mechatronics student who likes shipping across hardware and software.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-[var(--color-muted)]">
-            Most recently: owning the AI Try-On feature at{' '}
+            B.Eng at Memorial University. Most recently owned the AI Try-On feature at{' '}
             <Link
               href="/work/vish"
               className="text-[var(--color-foreground)] underline decoration-[var(--color-accent)]/50 underline-offset-4 hover:decoration-[var(--color-accent)]"

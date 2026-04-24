@@ -1,0 +1,38 @@
+---
+slug: greenhouse-monitor
+title: Greenhouse Monitoring System
+summary: Arduino-based sensor rig plus a Flask dashboard that graphs temperature, humidity, and soil moisture in real time. My first hardware-meets-software project.
+tags: [Arduino, Python, Flask, Sensors, IoT]
+year: 2024
+featured: true
+order: 5
+---
+
+## What it is
+
+A greenhouse monitoring system I built in my first semester of engineering: an
+Arduino collects temperature, humidity, and soil-moisture readings, and a Flask
+web app graphs them in real time in the browser. First project I built that
+spanned both sides of the hardware/software line.
+
+## The pieces
+
+- **Sensor board** — DHT-style temperature/humidity sensor plus a capacitive
+  soil-moisture probe wired to an Arduino.
+- **Serial → HTTP bridge** — small Python script on the host reads the Arduino
+  stream and forwards readings to the Flask backend.
+- **Flask dashboard** — real-time graphs of each sensor, a simple chart
+  library, auto-refresh on a short interval.
+
+## Why it mattered
+
+This was the project that made me want to look for co-ops where hardware and
+software both show up. Wiring up sensors felt like engineering; graphing them
+in a browser felt like software. Finding work that does both is still the
+thing I&apos;m looking for.
+
+## Next
+
+Want to rebuild it on ESP32 with Wi-Fi directly instead of the serial bridge,
+and add a small alert path (push notification when soil moisture drops below
+a threshold). On the list.

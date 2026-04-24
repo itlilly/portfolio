@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 
 const SEQUENCE = [
-  { prompt: 'whoami', output: `Isaac Lilly · Software Engineer` },
-  { prompt: 'pwd', output: '~/portfolio' },
-  { prompt: 'cat current.txt', output: 'Looking for Fall 2026 new-grad / co-op roles.' },
+  { prompt: 'whoami', output: 'Isaac Lilly · Mechatronics @ Memorial' },
+  { prompt: 'pwd', output: "~/st-johns-nl" },
+  { prompt: 'cat current.txt', output: 'Looking for my next engineering co-op term.' },
 ];
 
 const TYPE_SPEED = 45;

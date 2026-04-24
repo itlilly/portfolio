@@ -11,20 +11,20 @@ export const metadata: Metadata = {
 
 const interests = [
   {
-    title: 'AI-first interfaces',
-    body: 'Watching the design language for AI-native apps still being invented in real time. Loading states, prompt moderation UI, provider/cost transparency — it all feels fresh.',
+    title: 'Mountain biking',
+    body: 'Getting out on the trails whenever I can. Newfoundland has some surprisingly good riding if you know where to look.',
   },
   {
-    title: 'Small, sharp tools',
-    body: 'The best software I use weekly is usually ~1000 lines of someone else&apos;s spare-time code. Ripgrep, fzf, bat, caddy. I want to build more things like that.',
+    title: 'Game design (Unity)',
+    body: 'Messing around in Unity on the side — usually small experiments more than finished games. Scratches a creative itch that production engineering doesn&apos;t always hit.',
   },
   {
-    title: 'Coffee, deeply',
-    body: 'My home espresso setup is a rabbit hole. Pulls logged in a spreadsheet. Yes, really.',
+    title: 'Hockey',
+    body: 'Played minor hockey through 2024 and high-school hockey for two seasons. Still follow the game closely.',
   },
   {
-    title: 'Board sports',
-    body: 'Snowboarding in winter, longboarding in summer. Balance > speed.',
+    title: 'Hardware tinkering',
+    body: 'Arduinos, CAD (Onshape), soldering, 3D printing, the occasional RC boat or motorcycle instrument cluster. My mechatronics side shows up here.',
   },
 ];
 
@@ -38,27 +38,30 @@ export default function AboutPage() {
 
       <section className="mt-8 space-y-4 text-[var(--color-foreground)]/90">
         <p>
-          I&apos;m a software engineer who likes shipping end-to-end features — the kind
-          that cross data model, backend, frontend, and whatever new SDK is relevant
-          that week. Lately that&apos;s meant AI-first product work:{' '}
+          I&apos;m a mechatronics engineering student at Memorial University in St.
+          John&apos;s, NL. Mechatronics suits me because I like building things that
+          cross hardware and software — one term it&apos;s Arduino sensors and 3D-printed
+          enclosures, the next it&apos;s a full-stack AI feature shipping to production.
+        </p>
+        <p>
+          Most recently:{' '}
           <Link
             href="/work/vish"
             className="text-[var(--color-accent)] underline decoration-[var(--color-accent)]/40 underline-offset-4 hover:decoration-[var(--color-accent)]"
           >
-            at Vish
-          </Link>{' '}
-          I owned the AI Try-On feature from the initial Postgres migration through
-          browser-side face detection and watermarked share/export.
+            a software co-op at Vish
+          </Link>
+          , where I owned the AI Try-On feature from the initial Postgres migration
+          through browser-side face detection and watermarked share/export. Before
+          that: an Arduino-based greenhouse monitor with a Flask dashboard, an RC
+          boat designed in Onshape and 3D-printed, and a motorcycle instrument
+          cluster that taught me why people complain about breadboards.
         </p>
         <p>
-          I tend to prototype in a personal sandbox before committing a risky idea to
-          production — it&apos;s how the Vish Try-On feature started, and it&apos;s also how I
-          teach myself unfamiliar pieces of a stack. When something ships, I want to
-          have seen every edge of it.
-        </p>
-        <p>
-          Outside engineering I read more non-fiction than is healthy, make espresso I
-          log in a spreadsheet, and try to spend winters on a snowboard.
+          I like to prototype a risky idea in a personal sandbox before committing it
+          to production — it&apos;s how the Vish Try-On feature started, and it&apos;s also
+          how I teach myself unfamiliar parts of a stack. When something ships, I
+          want to have seen every edge of it.
         </p>
       </section>
 
