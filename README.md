@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — itlilly
 
-## Getting Started
+Personal portfolio and blog. Built with **Next.js 16** (App Router) + **Tailwind v4** + **MDX**.
 
-First, run the development server:
+## Content
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+All content is files in `content/`:
+
+```
+content/
+├── work/
+│   └── vish.mdx             # One .mdx per work term
+├── projects/
+│   ├── ai-try-on.mdx
+│   └── this-site.mdx
+└── posts/
+    └── hello-world.mdx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Adding a new work entry
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create `content/work/<slug>.mdx` with frontmatter:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```yaml
+---
+slug: acme
+company: Acme Corp
+role: Software Engineer
+period: May 2026 – Aug 2026
+location: Toronto
+summary: One-line pitch for this role.
+stack: [TypeScript, Go, Postgres]
+highlights:
+  - First impressive thing you shipped
+  - Second impressive thing
+order: 2   # lower = shown first in the sidebar
+---
+```
 
-## Learn More
+Body can use `<PrCard number={...} title="..." url="..." merged="...">...</PrCard>`
+for shipped PRs, `<Callout>...</Callout>` for emphasized notes, and regular
+Markdown for everything else.
 
-To learn more about Next.js, take a look at the following resources:
+### Adding a new project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create `content/projects/<slug>.mdx` — same pattern, with `tags`, `repo`, `demo`,
+`year`, and `featured` frontmatter fields.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding a blog post
 
-## Deploy on Vercel
+Create `content/posts/<slug>.mdx` with `title`, `date` (ISO), `summary`, and
+optional `tags`, `draft`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev      # Dev server on http://localhost:3000
+npm run build    # Production build
+npm run start    # Serve production build
+npm run lint     # ESLint
+```
+
+## Replace before shipping
+
+- `public/resume.pdf` — placeholder; drop your real resume here.
+- `lib/site.ts` — verify email, LinkedIn URL, "now" line, and site URL are current.
+
+## Deploy
+
+Push to GitHub, connect the repo to Vercel, and point your domain at it.

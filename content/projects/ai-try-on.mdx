@@ -1,0 +1,62 @@
+---
+slug: ai-try-on
+title: AI Try-On — personal prototype
+summary: Multi-provider AI hair try-on prototype that preceded the Vish production feature. Face detection, cost tracking, and prompt engineering across Gemini, xAI/Grok, and OpenAI.
+tags: [TypeScript, React, NestJS, AI, ONNX, PostgreSQL]
+repo: https://github.com/isaaclilly-vish/AI-Try-On
+year: 2026
+featured: true
+order: 1
+---
+
+## What it is
+
+A standalone multi-provider AI image-generation app for hair try-ons. I built it as
+a sandbox before the production feature — a place where I could iterate on prompts,
+providers, and cost models without shipping churn into the main app. ~30 commits,
+one merged PR, and a bunch of the ideas ended up getting productionized at Vish
+([see the Vish work entry](/work/vish)).
+
+## Stack
+
+- **Backend:** NestJS + TypeScript, PostgreSQL
+- **Frontend:** React + TypeScript, Tailwind + MUI
+- **AI providers:** Google Gemini (`@google/genai`), xAI Grok (`@ai-sdk/xai`), OpenAI
+- **Models:** Gemini 2.5 Flash Image, Gemini 3 Pro Image Preview, Grok Imagine Pro
+- **Browser ML:** ONNX UltraFace for face detection + smart crop
+
+## Interesting pieces
+
+**Per-model dispatch.** The backend originally treated each provider as a single
+consumer, so you couldn&apos;t ask "run this prompt on both Gemini models in parallel."
+Refactored it to dispatch by `modelId` instead, so one provider can emit multiple
+parallel results — and the frontend matches on model ID rather than provider ID.
+
+**Usage-based cost tracking.** Captured Gemini&apos;s `usageMetadata` tokens and
+applied per-token rates, surfacing both token count and dollar cost on every
+generation card. Initially got the image-token rate wrong (applied the $0.60/1M
+text rate instead of $30/1M image rate for Flash) — caught it when real usage
+numbers didn&apos;t match real invoices.
+
+**Face detection pipeline.** UltraFace ONNX model integrated server-side with smart
+crop around the detected face. Slimmed the Dockerfile to `node:slim` with only the
+required system packages. Later ported this entirely to the browser for the
+production version at Vish.
+
+**Prompt engineering.** Extracted shared prompt constants (`PORTRAIT_FRAMING`,
+`HAIR_ONLY_CONSTRAINT`) so prompt tweaks could happen in one place. Beard, style,
+and colour toggles; multi-image inspiration support; background-removal /
+passport-backdrop toggle that swaps the hair-only constraint to allow background
+changes.
+
+## What it informed at Vish
+
+- PR #45 — the data-model migration (AI infra tables, try-on domain tables, catalog tables)
+- PR #47 — the AI execution endpoints + admin page + cost tracking
+- PR #53 — regeneration loop, browser face detection, prompt moderation
+
+## Status
+
+Private repo (source lives in my personal GitHub). Happy to walk through it in an
+interview — it&apos;s a good illustration of how I de-risk a complicated feature
+before committing it to production.

@@ -1,0 +1,39 @@
+---
+slug: this-site
+title: This portfolio
+summary: The site you're on — Next.js 16 + Tailwind v4 + MDX content pipeline + shipped on Vercel.
+tags: [Next.js, TypeScript, Tailwind, MDX]
+repo: https://github.com/itlilly/portfolio
+year: 2026
+featured: true
+order: 2
+---
+
+## Why
+
+I wanted a lasting home for work I've shipped — one that doesn't evaporate when
+co-op access does. Something I could add new roles to over time without rewriting
+the whole site.
+
+## How it's built
+
+- **Content as files.** Every work term, project, and blog post is an `.mdx` file
+  in `content/`, read at request time by a small loader in `lib/content.ts`. No
+  database, no CMS — adding a new job is just creating a new file.
+- **Tabbed work UX.** `/work/[slug]` sits under a shared layout that renders a
+  vertical sidebar on desktop and a horizontal chip scroller on mobile. Each role
+  is a real route — shareable, SEO-indexable, and works with JS disabled.
+- **MDX renderer.** Custom components (`<PrCard>`, `<Callout>`) plugged into the
+  MDX pipeline so work entries can drop in rich, interactive content without escaping
+  to raw HTML.
+- **Personality touches.** Hero terminal widget that types out `whoami`/`pwd`/`cat`,
+  a ⌘K command palette, a terminal-themed 404, subtle hover animations — kept to a
+  few deliberate places so the site still reads professional.
+- **Dark mode** via a pre-hydration script (no FOUC) + Tailwind v4 `@custom-variant`.
+- **Shipped on Vercel** with automatic preview deploys per branch.
+
+## What I'd change next
+
+A blog post pipeline that handles images better (probably `next/og` for dynamic
+post OGs), and a tiny "now" page separate from the footer line — I keep wanting to
+write longer updates than one sentence.
