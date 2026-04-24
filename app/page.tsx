@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import HeroTerminal from '@/components/hero-terminal';
+import HeroCard from '@/components/hero-card';
 import { getAllWork, getAllProjects } from '@/lib/content';
 import { site } from '@/lib/site';
 
@@ -12,20 +12,21 @@ export default async function Home() {
     <div className="mx-auto max-w-5xl px-6 py-16">
       <section className="grid gap-10 md:grid-cols-5 md:items-center">
         <div className="md:col-span-3">
-          <p className="font-mono text-sm text-[var(--color-accent)]">Hi, I&apos;m Isaac —</p>
+          <p className="text-sm text-[var(--color-accent)]">Hi, I&apos;m Isaac.</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Mechatronics student who likes shipping across hardware and software.
+            Mechatronics engineering student. Hardware some terms, software others.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-[var(--color-muted)]">
-            B.Eng at Memorial University. Most recently owned the AI Try-On feature at{' '}
+            I&apos;m in my second year of mechatronics engineering at Memorial University.
+            My last term was a software co-op at{' '}
             <Link
               href="/work/vish"
               className="text-[var(--color-foreground)] underline decoration-[var(--color-accent)]/50 underline-offset-4 hover:decoration-[var(--color-accent)]"
             >
               Vish
-            </Link>{' '}
-            — from data model through watermarked share-export.{' '}
-            {site.now.replace(/^Currently:\s*/, '')}
+            </Link>
+            , where I built the AI Try-On feature — Postgres schema, backend, frontend,
+            and browser-side face detection. Looking for my next engineering term now.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
@@ -47,7 +48,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="md:col-span-2">
-          <HeroTerminal />
+          <HeroCard />
         </div>
       </section>
 
